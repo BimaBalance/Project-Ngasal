@@ -1,207 +1,202 @@
-================================================================================
-                    🛠️ BIMA TOOLS COLLECTION – JANGAN DISALAH GUNAKAN
-                    Dev: Bima Balance | Team: Ikan Julung Julung
-================================================================================
+## 📌 DISCLAIMER & PERINGATAN HUKUM
 
-Daftar Isi:
-1. XSS Search – All Parameter
-2. Sqli Search v7.1 – guacor
-3. Direct Leak – Ultimate Edition
-4. Fitur Umum Semua Tools
-5. Instalasi & Cara Pakai
-6. Kredit & Kontak
+⚠️ **Penting untuk dibaca sebelum menggunakan koleksi tools ini.**
 
+1. Tools ini dibuat semata-mata untuk tujuan edukasi, penelitian keamanan, dan pengujian di lingkungan yang telah mendapatkan izin tertulis dari pemilik sistem.
 
-================================================================================
-1. XSS SEARCHING – ALL PARAMETERS
-================================================================================
+2. Penggunaan tanpa izin terhadap sistem, jaringan, atau data orang lain adalah tindakan melanggar hukum dan dapat dikenai sanksi pidana sesuai dengan:
+   - Undang-Undang No. 11 Tahun 2008 tentang Informasi dan Transaksi Elektronik (UU ITE) sebagaimana telah diubah dengan UU No. 19 Tahun 2016 dan UU No. 1 Tahun 2024.
+   - Pasal 30–35 UU ITE mengatur tentang akses ilegal, intersepsi, dan perubahan data tanpa hak.
+   - Pasal 363 KUHP tentang pencurian dengan pemberatan (jika menyebabkan kerugian materil).
+   - Peraturan Pemerintah No. 71 Tahun 2019 tentang Penyelenggaraan Sistem dan Transaksi Elektronik.
+   - Undang-Undang No. 27 Tahun 2022 tentang Perlindungan Data Pribadi (PDP).
 
-📌 Deskripsi:
-XSS Pro adalah tools advanced XSS discovery engine dengan real-time stream
-processing, DOM-based detection, blind XSS support, dan 13 payload sources.
-Tools ini dirancang untuk menemukan Cross-Site Scripting (XSS) vulnerabilities
-dengan cepat dan akurat.
+3. Pengembang (Bima Balance & Tim Ikan Julung Julung) TIDAK BERTANGGUNG JAWAB atas:
+   - Penyalahgunaan tools ini oleh pihak ketiga.
+   - Kerusakan, kehilangan data, atau konsekuensi hukum yang timbul dari penggunaan tools ini di luar ketentuan yang telah disebutkan.
 
-🔥 Fitur Unggulan:
-• Real-time stream processing – crawl + test URL bersamaan (gau, wayback)
-• Test SEMUA parameter – tanpa whitelist, scan ?id=, ?q=, ?binder=, dll
-• DOM-based XSS detection – scan document.write, eval, innerHTML, event handler
-• Blind XSS support – inject <script src=//collaborator.com/xss.js>
-• 13 payload sources – dari SecLists, PayloadBox, Swisskyrepo, HackVault, dll
-• Adaptive rate limiting – dynamic delay based on server response (429, 503)
-• Proxy support – route traffic via Burp/ZAP
-• HTML, JSON, CSV, TXT reports – professional HTML report dengan styling
+4. Dengan mengunduh, menyalin, atau menggunakan tools ini, Anda dianggap telah memahami dan menyetujui seluruh isi disclaimer ini serta berkomitmen untuk menggunakan tools ini secara bertanggung jawab dan sesuai hukum yang berlaku.
 
-⚙️ Cara Pakai:
-python3 xsssearch.1.py
-Ikuti prompt interaktif:
-- Domain target: example.com
-- Proxy (opsional): http://127.0.0.1:8080
-- Collaborator URL: http://collab.example.com (untuk Blind XSS)
-- Header auth (opsional): Authorization: Bearer token
+5. Laporkan kerentanan yang ditemukan kepada pemilik sistem melalui saluran yang bertanggung jawab (responsible disclosure). Jangan mempublikasikan atau mengeksploitasi tanpa izin.
 
-📂 Struktur Output:
-xss_report.html  – Professional HTML report
-xss_report.json  – Machine-readable data
-xss_report.csv   – Spreadsheet-friendly
-xss_report.txt   – Plain text summary
+6. Tools ini tidak diperuntukkan bagi:  
+   - Pelaku kejahatan siber (cybercriminal).  
+   - Pihak yang berniat merusak, mencuri, atau mengganggu sistem orang lain.  
+   - Penggunaan untuk aktivitas yang melanggar hukum di negara manapun.
 
-📝 Contoh Output:
-[VULN] !! REFLECTED XSS: https://example.com/?q=<script>alert(1)</script>
-[VULN] !! DOM XSS: https://example.com/?q=document.write('<script>alert(1)</script>')
-[VULN] !! BLIND XSS: https://example.com/?q=<script src=//collab.example.com/xss.js></script>
+---
 
-🔗 Repo: https://github.com/BimaBalance/xss-pro-hunter
+## 📜 LISENSI
 
+**MIT License** — Anda diperbolehkan untuk menggunakan, menyalin, memodifikasi, menggabungkan, menerbitkan, mendistribusikan, mensublisensikan, dan menjual salinan perangkat lunak ini, dengan syarat:
 
-================================================================================
-2. SQLIBAHLIL v7.1 – FALSE POSITIVE KILLER
-================================================================================
+- Sertakan pemberitahuan hak cipta dan izin ini di semua salinan atau bagian penting dari perangkat lunak.
+- Pengembang tidak bertanggung jawab atas segala klaim, kerusakan, atau kewajiban lainnya yang timbul dari penggunaan perangkat lunak ini.
 
-📌 Deskripsi:
-SqliBahlil adalah SQL Injection Hunter tingkat dewa dengan real-time stream
-processing, structural similarity check, out-of-band detection, dan full
-database dump. Tools ini didesain untuk menemukan SQLi vulnerabilities dengan
-false positive yang sangat minim.
+---
 
-🔥 Fitur Unggulan:
-• Real-time stream processing – crawl + test URL bersamaan (gau, wayback)
-• Test SEMUA parameter – tanpa whitelist, scan ?id=, ?q=, ?binder=, dll
-• POST JSON injection – test parameter di application/json request body
-• Out-of-band detection – trigger DNS/HTTP callback via LOAD_FILE, xp_cmdshell
-• Full auto dump – extract databases, tables, columns, dan data via binary search
-• Structural similarity check – bandingkan status code, length, title, content hash
-• Confidence score – setiap temuan diberi skor 0-100% untuk tingkat kepercayaan
-• 10 payload sources – dari SecLists, PayloadBox, Swisskyrepo, HackVault, dll
-• Adaptive rate limiting – dynamic delay based on server response (429, 503)
-• Proxy support – route traffic via Burp/ZAP
-• HTML, JSON, CSV, TXT reports – professional HTML report dengan styling
+## 🔥 DAFTAR TOOLS
 
-⚙️ Cara Pakai:
+### 1. XSS SEARCHING — ALL PARAMETERS EDITION
+
+**Deskripsi:**  
+Tools advanced XSS discovery engine dengan real-time stream processing, DOM-based detection, blind XSS support, dan 13 payload sources. Dirancang untuk menemukan Cross-Site Scripting (XSS) vulnerabilities dengan cepat dan akurat.
+
+**Fitur Unggulan:**  
+- Real-time stream processing (gau, wayback)  
+- Test SEMUA parameter tanpa whitelist  
+- DOM-based XSS detection (document.write, eval, innerHTML, event handler)  
+- Blind XSS support (collaborator)  
+- 13 payload sources (SecLists, PayloadBox, Swisskyrepo, HackVault, dll)  
+- Adaptive rate limiting & proxy support  
+- HTML, JSON, CSV, TXT reports
+
+**Cara Pakai:**  
+```bash
+python3 xsssearch.py
+```
+
+Contoh Output:
+
+```
+[VULN] !! REFLECTED XSS: https://target.com/?q=<script>alert(1)</script>
+[VULN] !! DOM XSS: https://target.com/?q=document.write('<script>alert(1)</script>')
+```
+
+---
+
+2. SQLI SEARCHING — FALSE POSITIVE KILLER
+
+Deskripsi:
+SQL Injection Hunter dengan real-time stream processing, structural similarity check, out-of-band detection, dan full database dump. Didesain untuk menemukan SQLi vulnerabilities dengan false positive yang sangat minim.
+
+Fitur Unggulan:
+
+· Real-time stream processing
+· Test SEMUA parameter + JSON body injection
+· Out-of-band detection (DNS/HTTP callback via LOAD_FILE, xp_cmdshell)
+· Full auto dump (database, tables, columns, data via binary search)
+· Structural similarity check (minim false positive)
+· Confidence score 0-100%
+· 10 payload sources
+· Adaptive rate limiting & proxy support
+· HTML, JSON, CSV, TXT reports
+
+Cara Pakai:
+
+```bash
 python3 sqlsearch.py
-Ikuti prompt interaktif:
-- Pilih mode: 1 (Detect only) atau 2 (Detect + full dump)
-- Domain target: example.com
-- Proxy (opsional): http://127.0.0.1:8080
-- Collaborator URL: http://collab.example.com (untuk OOB detection)
-- Header auth (opsional): Authorization: Bearer token
+```
 
-📂 Struktur Output:
-sqli_report.html  – Professional HTML report
-sqli_report.json  – Machine-readable data
-sqli_report.csv   – Spreadsheet-friendly
-sqli_report.txt   – Plain text summary
+Pilih mode: 1 (Detect only) atau 2 (Detect + full dump)
 
-📝 Contoh Output:
-[VULN] !! SQLi FOUND: https://example.com/?id=1' AND SLEEP(5)-- - (param=id, teknik=time, confidence=90%)
+Contoh Output:
+
+```
+[VULN] !! SQLi FOUND: https://target.com/?id=1' AND SLEEP(5)-- - (confidence: 90%)
 [INFO] Database: mydb
 [INFO] Tables: users, posts, comments
-[INFO] Columns: id, username, password, email
-[INFO] Data: (1, admin, 5f4dcc3b5aa765d61d8327deb882cf99, admin@example.com)
+```
 
-🔗 Repo: https://github.com/BimaBalance/sqli-bahlil
+---
 
+3. DIRECT LEAK — ULTIMATE EDITION
 
-================================================================================
-3. DIRECTORY LEAK PRO v8.0 – ULTIMATE EDITION
-================================================================================
+Deskripsi:
+Directory listing hunter dengan real-time stream processing, auth bypass, S3 bucket detection, dan recursive scanning. Didesain untuk menemukan direktori terbuka dan misconfigurasi keamanan.
 
-📌 Deskripsi:
-Directory Leak Pro adalah directory listing hunter dengan real-time stream
-processing, auth bypass, S3 bucket detection, dan recursive scanning. Tools ini
-didesain untuk menemukan direktori terbuka (directory listing) dan misconfigurasi
-keamanan lainnya.
+Fitur Unggulan:
 
-🔥 Fitur Unggulan:
-• Real-time stream processing – crawl + test path bersamaan
-• Auth bypass – test 15 default credentials (admin:admin, root:root, dll)
-• S3 bucket detection – cek subdomain.s3.amazonaws.com untuk bucket misconfig
-• Recursive scanning – follow subdirectories dari listing (depth 2)
-• 5 wordlist sources – dari SecLists (common, directory-list, raft-small, dll)
-• Adaptive rate limiting – dynamic delay based on server response (429, 503)
-• Proxy support – route traffic via Burp/ZAP
-• HTML, JSON, CSV, TXT reports – professional HTML report dengan styling
+· Real-time stream processing
+· Auth bypass (15 default credentials)
+· S3 bucket detection
+· Recursive scanning (depth 2)
+· 5 wordlist sources (SecLists)
+· Adaptive rate limiting & proxy support
+· HTML, JSON, CSV, TXT reports
 
-⚙️ Cara Pakai:
+Cara Pakai:
+
+```bash
 python3 direct.py
-Ikuti prompt interaktif:
-- Domain target: example.com
-- Proxy (opsional): http://127.0.0.1:8080
-- Header auth (opsional): Authorization: Bearer token
+```
 
-📂 Struktur Output:
-dir_leak_report.html  – Professional HTML report
-dir_leak_report.json  – Machine-readable data
-dir_leak_report.csv   – Spreadsheet-friendly
-dir_leak_report.txt   – Plain text summary
+Contoh Output:
 
-📝 Contoh Output:
-[VULN] !! DIRECTORY LISTING: https://example.com/admin/ (path=admin)
-[VULN] !! AUTH BYPASS: https://example.com/backup/ (creds=admin:admin)
-[VULN] !! S3 BUCKET LISTING: https://example.com.s3.amazonaws.com/
+```
+[VULN] !! DIRECTORY LISTING: https://target.com/admin/
+[VULN] !! AUTH BYPASS: https://target.com/backup/ (creds=admin:admin)
+[VULN] !! S3 BUCKET LISTING: https://target.com.s3.amazonaws.com/
+```
 
-🔗 Repo: https://github.com/BimaBalance/directory-leak-pro
+---
 
+✨ FITUR UMUM (SEMUA TOOLS)
 
-================================================================================
-4. FITUR UMUM SEMUA TOOLS
-================================================================================
+Fitur Keterangan
+Real-time Stream Processing Crawl dan testing berjalan bersamaan, tanpa nunggu proses selesai.
+Test SEMUA Parameter Tidak ada whitelist, semua parameter (?id=, ?q=, ?binder=, dll.) akan diuji.
+Adaptive Rate Limiting Kecepatan request menyesuaikan secara otomatis dengan respons server (429, 503).
+Proxy Support Dukungan penuh untuk proxy (Burp/ZAP) untuk debugging.
+Multi-Format Reports Hasil scan tersedia dalam format HTML (profesional), JSON, CSV, dan TXT.
+Multi-Threaded Pemrosesan paralel untuk kecepatan maksimal.
+Circuit Breaker Otomatis melewati host yang sering error dan akan reset secara periodik.
+Error Handling Robust Tidak akan crash meskipun target mengalami error.
+Checkpoint Proses dapat dilanjutkan jika terputus (kecuali untuk tools XSS).
+Wordlist Otomatis Semua wordlist dan payload selalu diperbarui dari sumber raw GitHub.
 
-✅ Real-time stream processing – crawl + test langsung, tidak nunggu selesai
-✅ Test SEMUA parameter – tanpa whitelist, scan semua parameter yang ditemukan
-✅ Adaptive rate limiting – dynamic delay berdasarkan response server (429, 503)
-✅ Proxy support – route traffic via Burp/ZAP untuk debugging
-✅ HTML, JSON, CSV, TXT reports – professional HTML report dengan styling
-✅ Multi-threaded – parallel processing untuk kecepatan maksimal
-✅ Circuit breaker – skip host jika terlalu banyak error, reset otomatis
-✅ Error handling robust – tidak crash meskipun target error
-✅ Checkpoint – resume process jika terputus (kecuali XSS)
-✅ Wordlist dari raw github – selalu update otomatis
+---
 
+🚀 INSTALASI & CARA PAKAI
 
-================================================================================
-5. INSTALASI & CARA PAKAI
-================================================================================
+📦 Instalasi (Untuk Semua Tools)
 
-📦 Instalasi (untuk semua tools):
-git clone https://github.com/BimaBalance/<repo-name>.git
-cd <repo-name>
+```bash
+git clone https://github.com/BimaBalance/Project-Ngasal.git
+cd Project-Ngasal
 pip install requests tqdm
+```
 
-📦 Jalankan (contoh):
-python3 xsssearch.py
-python3 sqlsearch.py
-python3 direct.py
+▶️ Cara Menjalankan
 
-📦 Update payload/wordlist:
-Tools otomatis mengambil payload/wordlist terbaru dari raw github setiap dijalankan.
-Tidak perlu update manual.
+```bash
+python3 xsssearch.py   # XSS Scanner
+python3 sqlsearch.py   # SQLi Scanner
+python3 direct.py      # Directory Leak Scanner
+```
 
-📦 Menggunakan proxy:
-Masukkan proxy saat prompt: http://127.0.0.1:8080
+⚙️ Panduan Prompt Interaktif
 
-📦 Menggunakan collaborator:
-Masukkan collaborator URL saat prompt: http://collab.example.com
-Gunakan untuk Blind XSS dan OOB SQLi detection.
+Saat menjalankan tools, Anda akan diminta mengisi beberapa opsi:
 
-📦 Menggunakan header auth:
-Masukkan header auth saat prompt: Authorization: Bearer token
+· Domain Target : Masukkan domain yang akan di-scan (contoh: example.com).
+· Proxy (Opsional) : Alamat proxy untuk Burp/ZAP (contoh: http://127.0.0.1:8080).
+· Collaborator URL (Opsional) : Untuk Blind XSS atau OOB SQLi (contoh: http://collab.example.com).
+· Header Auth (Opsional) : Header autentikasi (contoh: Authorization: Bearer token).
+· Mode SQLi (khusus sqlsearch.py) : Pilih 1 (deteksi cepat) atau 2 (deteksi + full dump).
 
+---
 
-================================================================================
-6. KREDIT & KONTAK
-================================================================================
+📂 STRUKTUR OUTPUT
 
-Developer          : Bima Balance
-Tim                : Ikan Julung Julung
-License            : MIT
+Semua tools menghasilkan laporan dalam 4 format:
 
-📸 Instagram       : @BimaKeseimbangan
-💬 Telegram        : @BimaBalance
-🔗 Instagram       : https://instagram.com/BimaKeseimbangan
-🔗 Telegram        : https://t.me/BimaBalance
+· *_report.html : Laporan HTML profesional dengan styling
+· *_report.json : Data mentah dalam format JSON
+· *_report.csv : Format spreadsheet (Excel-friendly)
+· *_report.txt : Ringkasan teks polos
 
-📌 Badge GitHub (Markdown):
+---
+
+🔗 KREDIT & KONTAK
+
+· Developer : Bima Balance
+· Tim : Ikan Julung Julung
+· License : MIT
+
+📸 Instagram : @BimaKeseimbangan
+💬 Telegram : @BimaBalance
+
 <div align="center">
   <a href="https://instagram.com/BimaKeseimbangan">
     <img src="https://img.shields.io/badge/Instagram-%40BimaKeseimbangan-E4405F?style=for-the-badge&logo=instagram&logoColor=white">
@@ -211,7 +206,17 @@ License            : MIT
   </a>
 </div>
 
-================================================================================
-                        TERIMA KASIH TELAH MENGGUNAKAN
-                      BIMA TOOLS COLLECTION – FULL TERIMAKASIH
-================================================================================
+---
+
+⚠️ PERINGATAN AKHIR
+
+"Dengan kekuatan besar, datanglah tanggung jawab yang besar."
+— Uncle Ben (Spider-Man)
+
+Gunakan tools ini dengan bijak. Jangan jadi sampah masyarakat digital.
+Jika Anda tidak yakin, JANGAN GUNAKAN.
+
+---
+
+© 2026 Bima Balance & Tim Ikan Julung Julung
+Hak Cipta Dilindungi Undang-Undang.
